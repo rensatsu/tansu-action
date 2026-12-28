@@ -1,0 +1,40 @@
+name: Upload to Tansu
+description: Publish a Windows, Android, Linux, macOS or other build to a Tansu catalog
+branding: { icon: archive, color: red }
+inputs:
+  server:
+    description: Address of the Tansu site
+    default: https://tansu.rensatsu.com
+  app:
+    description: App address in Tansu, as in /apps/<app>
+    required: true
+  platform:
+    description: windows, android, linux, macos, or other (plugins and the like)
+    required: true
+  files:
+    description: >
+      Files to upload, one path or glob per line. Prefix a line with an
+      architecture (arm64=dist/app.zip) if the file name doesn't contain it.
+    required: true
+  version:
+    description: Version number. Must increase with every upload. Android defaults to the APK's versionName.
+  changelog:
+    description: Plain text changelog. Defaults to the pushed commit's message.
+  installer:
+    description: >
+      Windows only: inno, nsis, msi, wix, burn, portable, or none to leave the
+      build out of winget. Required for windows.
+  nested-file:
+    description: Path of the .exe or .msi inside the zip. Found automatically if there is only one.
+  product-code:
+    description: Windows uninstall key, for example {APP-GUID}_is1 for Inno Setup. Lets winget recognize copies installed by hand.
+  command:
+    description: Command name for a portable app, without .exe
+outputs:
+  version:
+    description: The published version
+  url:
+    description: The app's page
+runs:
+  using: node24
+  main: index.mjs
